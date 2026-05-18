@@ -1,0 +1,88 @@
+---
+title: "HW_4"
+author: "Megan Baker"
+format: html
+editor: visual
+---
+
+# Simpson Biodiversity Index Function
+
+## Contract
+
+### Purpose
+This function computes Simpson’s Biodiversity Index (D), which measures the probability that two randomly selected individuals from a sample belong to the same species.
+
+Lower values of D indicate greater biodiversity, while higher values indicate lower biodiversity.
+
+## Inputs
+
+- `species_vector`
+  - A vector containing species names or labels
+  - Can be characters, factors, or numeric values
+  - Each element represents one observed individual
+
+## Outputs
+
+- A numeric value between 0 and 1
+- The returned value is Simpson’s Index (D)
+
+## Formula Used
+
+The version implemented is:
+
+\[
+D = \frac{\sum n_i(n_i - 1)}{N(N - 1)}
+\]
+
+Where:
+
+- \(n_i\) = number of individuals in species \(i\)
+- \(N\) = total number of individuals
+
+# Function Implementation
+
+```{r}
+source("simpson_index.R")
+```
+
+Ex 1:
+```{r}
+species_data <- c(
+  "oak", "oak", "oak",
+  "pine", "pine",
+  "maple",
+  "cedar", "cedar", "cedar", "cedar"
+)
+
+simpson_index(species_data)
+```
+#Ex 2:
+
+```{r}
+set.seed(123)
+
+random_species <- sample(
+  c("species_a", "species_b", "species_c", "species_d"),
+  size = 50,
+  replace = TRUE
+)
+
+simpson_index(random_species)
+```
+#Ex 3: very high diversity
+
+```{r}
+high_diversity <- c(
+  "a", "b", "c", "d", "e",
+  "f", "g", "h", "i", "j"
+)
+
+simpson_index(high_diversity)
+```
+#Ex 4: very low diversity
+
+```{r}
+low_diversity <- rep("oak", 20)
+
+simpson_index(low_diversity)
+```
